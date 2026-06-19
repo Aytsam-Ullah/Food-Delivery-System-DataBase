@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Delivery Platform CRUD</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">FD</div>
+        <div>
+          <h1>Food Delivery</h1>
+          <p>Oracle 11g CRUD Console</p>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <span class="eyebrow">Tables</span>
+        <nav id="tableNav" class="table-nav"></nav>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Database</p>
+          <h2 id="tableTitle">Connect to Oracle</h2>
+          <p id="tableSubtitle">Enter credentials once; password stays in server memory for this local session.</p>
+        </div>
+        <div class="status-pill" id="connectionStatus">Not connected</div>
+      </section>
+
+      <section class="connection-panel" id="connectionPanel">
+        <label>
+          Username
+          <input id="dbUsername" autocomplete="username" placeholder="system or HR">
+        </label>
+        <label>
+          Password
+          <input id="dbPassword" type="password" autocomplete="current-password" placeholder="Oracle password">
+        </label>
+        <label>
+          DSN
+          <input id="dbDsn" value="localhost:1521/XE">
+        </label>
+        <label>
+          Table Schema
+          <input id="dbSchema" value="HR" placeholder="HR or SYSTEM">
+        </label>
+        <button id="connectBtn" class="primary-btn">Connect</button>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-left">
+          <button id="newRowBtn" class="primary-btn" disabled>New Row</button>
+          <button id="refreshBtn" disabled>Refresh</button>
+          <label class="limit-control">
+            Rows
+            <input id="limitInput" type="number" min="1" max="200" value="50">
+          </label>
+        </div>
+        <div class="toolbar-right">
+          <input id="filterInput" placeholder="Filter loaded rows">
+        </div>
+      </section>
+
+      <section class="data-layout">
+        <div class="grid-panel">
+          <div class="table-meta">
+            <span id="rowCount">No table loaded</span>
+            <span id="operationMessage"></span>
+          </div>
+          <div class="table-wrap">
+            <table id="dataTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="editor-panel">
+          <div class="editor-head">
+            <div>
+              <p class="eyebrow">Editor</p>
+              <h3 id="editorTitle">Select a table</h3>
+            </div>
+            <button id="clearFormBtn" disabled>Clear</button>
+          </div>
+          <form id="rowForm" class="row-form"></form>
+          <div class="editor-actions">
+            <button id="saveCreateBtn" class="primary-btn" disabled>Create</button>
+            <button id="saveUpdateBtn" disabled>Update</button>
+          </div>
+          <p class="editor-help">
+            For sequence-based primary keys, leave the ID blank while creating a row.
+          </p>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
